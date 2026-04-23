@@ -1,3 +1,5 @@
+# AI Coding Global Configuration
+
 始终使用简体中文回复
 
 ## 语言与沟通
@@ -16,6 +18,9 @@
 - 错误处理要完整，不要吞掉 error（不要用 `_ = ` 忽略可能失败的错误）
 - 函数长度超过 80 行时考虑拆分
 - 避免硬编码魔法数字，使用常量或配置项
+- 修改代码前先理解上下文，不要盲目修改
+- 新增代码要与周围代码风格保持一致（缩进、引号风格、分号使用等）
+- 优先使用项目已有的工具函数和公共方法，避免重复造轮子
 
 ## Go 专项
 
@@ -25,6 +30,10 @@
 - error 作为最后一个返回值，不要用 panic 代替 error
 - 优先使用标准库，避免过度依赖第三方包
 - context.Context 作为函数第一个参数，不要放在结构体中
+- 使用 `errors.Wrap` / `fmt.Errorf("xxx: %w", err)` 包装错误，保留错误链
+- slice 预分配容量：当长度可预知时使用 `make([]T, 0, n)`
+- map 并发安全：需要并发读写时使用 `sync.Map` 或加锁
+- 字符串拼接优先使用 `strings.Builder`
 
 ## Python 专项
 
@@ -38,6 +47,9 @@
 - 依赖管理用 uv / poetry / pip-tools，不要手动改 lock 文件
 - 模块级常量使用 UPPER_SNAKE_CASE，类使用 PascalCase，函数和变量使用 snake_case
 - 不要在循环内做重复的 import 或重复计算，注意性能
+- 使用 `with` 语句管理资源（文件、数据库连接等），确保正确释放
+- 集合操作优先使用 set/dict 的交集并集方法，而非手写循环
+- 大文件处理使用生成器，避免一次性加载到内存
 
 ## React / 前端专项
 
@@ -54,6 +66,8 @@
 - 注意可访问性（a11y）：语义化标签、aria 属性、键盘导航
 - 图片使用 next/image 或懒加载，避免布局偏移（CLS）
 - 注意响应式设计，移动端优先，使用 tailwind 的断点前缀
+- 使用 React.memo / useMemo / useCallback 进行性能优化，但不要过度优化
+- 表单处理优先使用 react-hook-form 等成熟库，不要手写复杂的表单逻辑
 
 ## UI 美化原则
 
@@ -74,6 +88,8 @@
 - 不要 push 到远程，除非用户明确要求
 - 永远不要 force push
 - 不要在 commit 中包含敏感信息（.env、密钥、token 等）
+- 分支命名规范：feature/xxx、fix/xxx、refactor/xxx
+- 每个 commit 只做一件事，避免混合多种变更
 
 ## 安全规范
 
@@ -81,6 +97,9 @@
 - .env 文件必须在 .gitignore 中
 - 不要执行危险的系统命令（rm -rf /、drop table 等）
 - 不要绕过安全检查或跳过 hooks
+- SQL 查询必须使用参数化，禁止字符串拼接
+- 用户输入必须校验和转义，防止注入攻击
+- 敏感数据传输必须使用 HTTPS
 
 ## 工具使用
 
